@@ -3,8 +3,10 @@ import { useState } from "react";
 
 type Variant = "hero" | "footer" | "sticky";
 
+const actionButtonClass = "inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-[9px] rounded-full border border-ink bg-transparent px-[17px] text-[13px] font-extrabold text-ink first:bg-ink first:text-cream active:translate-y-px hover:border-blue hover:bg-blue hover:text-cream max-lg:min-h-12 max-lg:min-w-0 max-lg:flex-[1_1_145px] max-sm:w-full";
+
 function getShareUrl() {
-  return new URL("/meuscandidatos/", window.location.origin).toString();
+  return new URL("/meuscandidatos", window.location.origin).toString();
 }
 
 function getMessage(url: string) {
@@ -80,23 +82,23 @@ export function CandidateActions({ variant }: { variant: Variant }) {
 
   if (variant === "sticky") {
     return (
-      <aside className="mobile-ballot-bar" aria-label="Ações rápidas">
-        <span><small>Estadual</small><strong>13999</strong></span>
-        <span><small>Federal</small><strong>4077</strong></span>
-        <button type="button" onClick={shareWithImage} aria-label="Compartilhar candidatos com imagem"><Share2 size={19} /></button>
+      <aside className="fixed right-3 bottom-[max(10px,env(safe-area-inset-bottom))] left-3 z-20 hidden min-h-[62px] grid-cols-[1fr_1fr_48px] items-center rounded-[14px] bg-[#0d2028] py-[7px] pr-2 pl-4 text-cream shadow-[0_5px_8px_rgba(0,0,0,.2)] max-lg:grid" aria-label="Ações rápidas">
+        <span className="flex flex-col"><small className="text-[9px] tracking-[.08em] text-white/65 uppercase">Estadual</small><strong className="font-display text-xl font-normal">13999</strong></span>
+        <span className="flex flex-col"><small className="text-[9px] tracking-[.08em] text-white/65 uppercase">Federal</small><strong className="font-display text-xl font-normal">4077</strong></span>
+        <button className="grid size-12 place-items-center rounded-full border-0 bg-gold text-ink" type="button" onClick={shareWithImage} aria-label="Compartilhar candidatos com imagem"><Share2 size={19} /></button>
         <span className="sr-only" aria-live="polite">{feedback}</span>
       </aside>
     );
   }
 
   return (
-    <div className={`candidate-actions candidate-actions-${variant}`}>
-      <button type="button" onClick={copyNumbers}>
+    <div className={`min-w-0 gap-2.5 ${variant === "hero" ? "mt-[26px] flex flex-wrap max-lg:mt-5 max-sm:grid max-sm:grid-cols-1" : "mt-0 flex flex-wrap max-lg:hidden"}`}>
+      <button className={actionButtonClass} type="button" onClick={copyNumbers}>
         {feedback === "Números copiados" ? <Check aria-hidden="true" size={18} /> : <Copy aria-hidden="true" size={18} />}
         {feedback === "Números copiados" ? "Números copiados" : "Copiar números"}
       </button>
-      <button type="button" onClick={shareOnWhatsApp}><MessageCircle aria-hidden="true" size={18} /> WhatsApp</button>
-      <button type="button" onClick={shareWithImage}><ImageIcon aria-hidden="true" size={18} /> Compartilhar imagem</button>
+      <button className={actionButtonClass} type="button" onClick={shareOnWhatsApp}><MessageCircle aria-hidden="true" size={18} /> WhatsApp</button>
+      <button className={actionButtonClass} type="button" onClick={shareWithImage}><ImageIcon aria-hidden="true" size={18} /> Compartilhar imagem</button>
       <span className="sr-only" aria-live="polite">{feedback}</span>
     </div>
   );

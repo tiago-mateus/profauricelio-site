@@ -9,7 +9,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
         <div className="nav-links">
           <a href="/#sobre">Sobre</a>
           <a href="/#trajetoria">Trajetória</a>
-          <a className="nav-candidates" href="/meuscandidatos/">Meus candidatos</a>
+          <a className="nav-candidates" href="/meuscandidatos">Meus candidatos</a>
         </div>
       </nav>
     </header>

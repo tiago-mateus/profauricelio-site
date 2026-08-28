@@ -24,7 +24,7 @@ npm run build
 npm run preview
 ```
 
-O build estático é gerado em `dist/`.
+O build é gerado em `dist/` com HTML pré-renderizado para a página inicial e para `/meuscandidatos`. Cada página carrega apenas o seu ponto de entrada JavaScript e é hidratada no navegador para preservar as interações.
 
 ## Deploy na Vercel
 
@@ -35,4 +35,6 @@ Conecte este repositório à Vercel e use:
 - Build Command: `npm run build`
 - Output Directory: `dist`
 
-Não é necessário backend nem configuração adicional. Valide primeiro a URL temporária da Vercel; só depois aponte o DNS de `profauricelio.com`.
+O arquivo `vercel.json` padroniza URLs sem barra final e define cache longo para assets versionados. Valide primeiro a URL temporária da Vercel; só depois aponte o DNS de `profauricelio.com`.
+
+Após publicar em produção, envie `https://profauricelio.com/sitemap.xml` no Google Search Console e solicite a indexação das duas páginas canônicas.
