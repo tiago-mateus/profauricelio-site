@@ -83,8 +83,8 @@ export function CandidateActions({ variant }: { variant: Variant }) {
   if (variant === "sticky") {
     return (
       <aside className="fixed right-3 bottom-[max(10px,env(safe-area-inset-bottom))] left-3 z-20 hidden min-h-[62px] grid-cols-[1fr_1fr_48px] items-center rounded-[14px] bg-[#0d2028] py-[7px] pr-2 pl-4 text-cream shadow-[0_5px_8px_rgba(0,0,0,.2)] max-lg:grid" aria-label="Ações rápidas">
-        <span className="flex flex-col"><small className="text-[9px] tracking-[.08em] text-white/65 uppercase">Estadual</small><strong className="font-display text-xl font-normal">13999</strong></span>
-        <span className="flex flex-col"><small className="text-[9px] tracking-[.08em] text-white/65 uppercase">Federal</small><strong className="font-display text-xl font-normal">4077</strong></span>
+        <span className="flex flex-col"><small className="text-[10px] tracking-[.06em] text-white/75 uppercase">Estadual</small><strong className="font-display text-xl font-normal">13999</strong></span>
+        <span className="flex flex-col"><small className="text-[10px] tracking-[.06em] text-white/75 uppercase">Federal</small><strong className="font-display text-xl font-normal">4077</strong></span>
         <button className="grid size-12 place-items-center rounded-full border-0 bg-gold text-ink" type="button" onClick={shareWithImage} aria-label="Compartilhar candidatos com imagem"><Share2 size={19} /></button>
         <span className="sr-only" aria-live="polite">{feedback}</span>
       </aside>
@@ -98,7 +98,7 @@ export function CandidateActions({ variant }: { variant: Variant }) {
         {feedback === "Números copiados" ? "Números copiados" : "Copiar números"}
       </button>
       <button className={actionButtonClass} type="button" onClick={shareOnWhatsApp}><MessageCircle aria-hidden="true" size={18} /> WhatsApp</button>
-      <button className={actionButtonClass} type="button" onClick={shareWithImage}><ImageIcon aria-hidden="true" size={18} /> Compartilhar imagem</button>
+      <button className={`${actionButtonClass}${variant === "hero" ? " max-lg:hidden" : ""}`} type="button" onClick={shareWithImage}><ImageIcon aria-hidden="true" size={18} /> Compartilhar imagem</button>
       <span className="sr-only" aria-live="polite">{feedback}</span>
     </div>
   );

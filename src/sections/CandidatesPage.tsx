@@ -15,7 +15,7 @@ export function CandidatesPage() {
         <section className="pt-[82px] max-lg:pt-[42px]" aria-labelledby="candidates-title">
           <div className="page-shell grid grid-cols-[1.18fr_.82fr] items-end gap-20 max-lg:grid-cols-1 max-lg:gap-6">
             <div className="min-w-0">
-              <p className="mb-5 text-[13px] font-extrabold text-blue max-lg:mb-3.5 max-lg:text-[11px]">Itaitinga · Eleições 2026</p>
+              <p className="mb-5 text-[13px] font-extrabold text-blue max-lg:mb-3.5 max-lg:text-xs">Itaitinga · Eleições 2026</p>
               <h1 className="m-0 font-display text-[clamp(54px,7vw,88px)] leading-[.96] font-normal tracking-[-.04em] text-balance max-lg:text-[clamp(42px,12vw,62px)] max-lg:leading-[.98] max-sm:text-[42px]" id="candidates-title">
                 Minhas escolhas<br /><span className="text-blue italic">para o Ceará.</span>
               </h1>
@@ -46,22 +46,29 @@ export function CandidatesPage() {
               const isState = candidate.kind === "state";
               return (
                 <article
-                  className={`relative flex min-w-0 min-h-[580px] scroll-mt-20 flex-col overflow-hidden p-[42px] max-lg:min-h-[480px] max-lg:px-6 max-lg:py-7 ${index > 0 ? "border-l border-line max-lg:border-t max-lg:border-l-0" : ""} ${isState ? "bg-blue text-cream" : "bg-sky"}`}
+                  className={`relative flex min-w-0 min-h-[620px] scroll-mt-20 flex-col overflow-hidden p-[42px] max-lg:min-h-0 max-lg:px-6 max-lg:py-7 ${index > 0 ? "border-l border-line max-lg:border-t max-lg:border-l-0" : ""} ${isState ? "bg-blue text-cream" : "bg-sky"}`}
                   id={candidate.anchor}
                   key={candidate.number}
                 >
-                  <div className="flex items-center justify-between gap-5 text-[11px] font-extrabold tracking-[.1em] uppercase">
+                  <div className="flex items-center justify-between gap-5 text-[11px] font-extrabold tracking-[.1em] uppercase max-lg:text-xs">
                     <span>{candidate.office}</span>
                     <span className="rounded-full border border-current px-3 py-2">{candidate.party}</span>
                   </div>
-                  <p className={`mt-[46px] mb-[18px] font-display text-[clamp(84px,10vw,130px)] leading-[.82] font-normal tracking-[-.04em] tabular-nums max-lg:mt-[34px] max-lg:mb-3.5 max-lg:text-[clamp(70px,22vw,104px)] ${isState ? "text-[#c7dddd]" : "text-blue"}`} aria-label={`Número ${candidate.number}`}>{candidate.number}</p>
-                  <h2 className="m-0 font-display text-[clamp(38px,4.5vw,54px)] leading-none font-normal tracking-[-.035em] text-balance max-lg:text-[clamp(38px,11vw,50px)]">{candidate.name}</h2>
-                  <p className="mt-3.5 max-w-[360px] text-[13px] leading-[1.5] font-extrabold">{candidate.signature}</p>
-                  <div className="mt-auto border-t border-current pt-8 max-lg:pt-6">
-                    <span className="mb-3 block text-[11px] font-extrabold tracking-[.1em] uppercase opacity-75">Por que apoio</span>
-                    <p className="m-0 max-w-[460px] font-display text-[21px] leading-[1.45] text-pretty max-lg:text-[19px]">{candidate.reason}</p>
+                  <p className={`mt-[46px] mb-[18px] font-display text-[clamp(84px,10vw,130px)] leading-[.82] font-normal tracking-[-.04em] tabular-nums max-lg:mt-7 max-lg:mb-2 max-lg:text-[clamp(68px,18vw,90px)] ${isState ? "text-[#c7dddd]" : "text-blue"}`} aria-label={`Número ${candidate.number}`}>{candidate.number}</p>
+                  <h2 className="m-0 font-display text-[clamp(38px,4.5vw,54px)] leading-none font-normal tracking-[-.035em] text-balance max-lg:text-[clamp(38px,9vw,46px)]">{candidate.name}</h2>
+                  <p className="mt-3 max-w-[360px] text-sm leading-[1.5] font-extrabold">{candidate.signature}</p>
+                  <div className="mt-auto border-t border-current pt-7 max-lg:mt-6 max-lg:pt-5">
+                    <span className="mb-2 block text-xs font-extrabold tracking-[.08em] uppercase opacity-80">Trajetória e atuação</span>
+                    <dl className="m-0 max-w-[470px]">
+                      {candidate.facts.map((fact) => (
+                        <div className="grid grid-cols-[112px_1fr] gap-4 border-t border-current/25 py-3 first:border-t-0 max-sm:grid-cols-1 max-sm:gap-1" key={fact.label}>
+                          <dt className="text-xs leading-[1.5] font-extrabold uppercase opacity-80">{fact.label}</dt>
+                          <dd className="m-0 font-display text-[18px] leading-[1.42] text-pretty">{fact.text}</dd>
+                        </div>
+                      ))}
+                    </dl>
                     <a className="mt-[22px] flex min-h-[46px] w-full items-center justify-between border-t border-current pt-4 text-[13px] font-extrabold" href={candidate.href} target="_blank" rel="noreferrer">
-                      Perfil oficial <ArrowUpRight aria-hidden="true" size={19} />
+                      Instagram oficial <ArrowUpRight aria-hidden="true" size={19} />
                     </a>
                   </div>
                 </article>
@@ -72,7 +79,7 @@ export function CandidatesPage() {
 
         <section className="bg-cream py-[68px] max-lg:py-[54px]" aria-labelledby="support-profile-title">
           <div className="page-shell grid grid-cols-[auto_1fr_auto] items-center gap-7 max-lg:grid-cols-[auto_1fr] max-lg:gap-[18px]">
-            <div className="grid size-[76px] place-items-center rounded-full bg-ink font-display text-[21px] text-cream max-lg:size-[58px] max-lg:text-[17px]" aria-hidden="true">PA</div>
+            <img className="size-[76px] rounded-full object-cover object-[50%_38%] max-lg:size-[58px]" src="/professor-auricelio-480.webp" alt="Professor Auricélio" width="480" height="480" loading="lazy" decoding="async" />
             <div>
               <p className="mb-2 text-xs font-extrabold text-blue">Este apoio tem nome e trajetória</p>
               <h2 className="m-0 font-display text-[34px] font-normal tracking-[-.03em] max-lg:text-[28px]" id="support-profile-title">Professor Auricélio</h2>
@@ -90,7 +97,7 @@ export function CandidatesPage() {
             <div>
               <p className="mb-5 text-[22px] leading-[1.55] max-lg:text-xl"><strong>Ilo Neto 13999</strong> para estadual.<br /><strong>Tainah Marinho 4077</strong> para federal.</p>
               <CandidateActions variant="footer" />
-              <p className="mt-[26px] max-w-[620px] text-xs leading-[1.55] text-ink/78">Manifestação pessoal de apoio do Professor Auricélio. Informações eleitorais sujeitas à atualização conforme os registros oficiais.</p>
+              <p className="mt-[26px] max-w-[680px] text-[13px] leading-[1.6] text-ink/85">Manifestação pessoal de apoio do Professor Auricélio. Informações verificadas em 28 de agosto de 2026 e sujeitas à atualização. Consulte os <a className="font-extrabold underline underline-offset-3" href="https://divulgacandcontas.tse.jus.br/divulga/#/home" target="_blank" rel="noreferrer">registros oficiais do TSE</a>.</p>
             </div>
           </div>
         </section>
