@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://profauricelio.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://profauricelio.com/links</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://profauricelio.com/artigos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://profauricelio.com/historia-de-itaitinga</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://profauricelio.com/educacao-em-debate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://profauricelio.com/politica-sem-complicacao</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://profauricelio.com/contato</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://profauricelio.com/meuscandidatos</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>

@@ -8,6 +8,8 @@ const { render } = await import(pathToFileURL(serverEntry).href);
 const routes = [
   { pathname: "/", output: resolve("dist/index.html") },
   { pathname: "/meuscandidatos", output: resolve("dist/meuscandidatos/index.html") },
+  { pathname: "/links", output: resolve("dist/links/index.html") },
+  ...["artigos", "historia-de-itaitinga", "educacao-em-debate", "politica-sem-complicacao", "contato"].map((slug) => ({ pathname: `/${slug}`, output: resolve(`dist/${slug}/index.html`) })),
 ];
 
 for (const route of routes) {

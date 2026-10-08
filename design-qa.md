@@ -24,3 +24,13 @@
 - Lighthouse não estava disponível no ambiente, portanto nenhuma pontuação foi estimada ou declarada.
 
 Final result: passed
+
+## Extensão: central de links e páginas temáticas
+
+- Build de produção concluído com `npm run build`; detector da revisão sem achados e parecer final `SHIP`.
+- Verificação no navegador em larguras de 1366, 390 e 320 px: seis destinos acessíveis com HTTP 200, um `h1` por página, foto carregada, sem overflow horizontal e sem erros do navegador. O teclado alcança o primeiro link.
+- Rotas existentes `/` e `/meuscandidatos` também verificadas.
+- Identidade preservada a partir de `src/styles/global.css`: azul profundo `#123e52`, papel `#f4f0e6`, dourado `#d49a45`, títulos em Georgia e corpo em Trebuchet MS.
+- Os textos novos são introdutórios; não representam pesquisas fornecidas ou assinadas pelo professor. A história cita o IBGE e o contato utiliza o Instagram existente.
+
+Esta verificação complementa a auditoria anterior; as limitações acima descrevem aquela execução.

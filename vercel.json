@@ -3,6 +3,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/:page(artigos|historia-de-itaitinga|educacao-em-debate|politica-sem-complicacao|contato)",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/links",
+      "destination": "/links/index.html"
+    },
+    {
       "source": "/meuscandidatos",
       "destination": "/meuscandidatos/index.html"
     }
