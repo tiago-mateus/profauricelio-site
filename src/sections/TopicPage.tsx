@@ -1,7 +1,10 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "../components/SiteShell";
+import { mariaArticle } from "../articles";
+import { ArticleFeature, ArticleImage } from "../components/ArticleFeature";
 
 export const topics = {
+  [mariaArticle.path]: mariaArticle,
   "/historia-de-itaitinga": {
     title: "História de Itaitinga",
     intro: "Conhecer a cidade é também conhecer as pessoas que a construíram.",
@@ -36,30 +39,85 @@ export function TopicPage({ pathname }: { pathname: string }) {
   const path = pathname.replace(/\/+$/, "") || "/";
   const topic = topics[path as keyof typeof topics];
   const isArticles = path === "/artigos";
+  const isMariaArticle = path === mariaArticle.path;
   const title = isArticles ? "Artigos e pesquisas" : topic?.title ?? "Entre em contato";
+  const intro = isArticles
+    ? "Leituras sobre educação, história e cidadania."
+    : topic?.intro ?? "Para conversar com o Professor Auricélio, compartilhar uma ideia ou enviar um convite, acesse o perfil no Instagram e envie uma mensagem.";
 
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <SiteHeader light />
-      <main className="topic-page page-shell" id="conteudo">
-        <a className="topic-back" href="/links"><ArrowLeft size={16} aria-hidden="true" /> Todos os links</a>
-        <h1>{title}</h1>
-        <p className="topic-intro">
-          {isArticles
-            ? "Leituras sobre história, educação e cidadania. Escolha um tema para começar."
-            : topic?.intro ?? "Para conversar com o Professor Auricélio, compartilhar uma ideia ou enviar um convite, acesse o perfil no Instagram e envie uma mensagem."}
-        </p>
+      <main className={`topic-page page-shell${isMariaArticle ? " article-page" : ""}`} id="conteudo">
+        <a className="topic-back" href={isMariaArticle ? "/artigos" : "/links"}>
+          <ArrowLeft size={16} aria-hidden="true" /> {isMariaArticle ? "Voltar aos artigos" : "Todos os links"}
+        </a>
+        {isMariaArticle ? (
+          <header className="article-masthead">
+            <div>
+              <p className="article-category">{mariaArticle.category}</p>
+              <h1>{title}</h1>
+              <p className="topic-intro">{mariaArticle.subtitle}</p>
+              <p className="article-byline">
+                <strong>{mariaArticle.author}</strong>
+                <time dateTime={mariaArticle.publishedAt}>{mariaArticle.publicationDate}</time>
+              </p>
+            </div>
+            <figure className="article-cover">
+              <ArticleImage cover={mariaArticle.cover} sizes="(min-width: 1200px) 740px, (min-width: 761px) 62vw, 94vw" priority />
+              <figcaption>
+                <cite>{mariaArticle.cover.title}</cite> · {mariaArticle.cover.credit}.{" "}
+                <a href={mariaArticle.cover.source}>Wikimedia Commons</a>
+              </figcaption>
+            </figure>
+          </header>
+        ) : (
+          <>
+            <h1>{title}</h1>
+            <p className="topic-intro">{intro}</p>
+          </>
+        )}
         {isArticles ? (
-          <nav className="topic-index" aria-label="Temas para leitura">
-            {Object.entries(topics).map(([href, item]) => (
-              <a href={href} key={href}><span><strong>{item.title}</strong><span>{item.intro}</span></span><ArrowUpRight size={22} aria-hidden="true" /></a>
-            ))}
-          </nav>
+          <>
+            <ArticleFeature article={mariaArticle} heading="h2" priority />
+            <section className="article-guides" aria-labelledby="guias-titulo">
+              <h2 id="guias-titulo">Guias temáticos</h2>
+              <nav className="topic-index" aria-label="Guias temáticos">
+                {Object.entries(topics).filter(([href]) => href !== mariaArticle.path).map(([href, item]) => (
+                  <a href={href} key={href}><span><strong>{item.title}</strong><span>{item.intro}</span></span><ArrowUpRight size={22} aria-hidden="true" /></a>
+                ))}
+              </nav>
+            </section>
+          </>
         ) : topic ? (
           <article className="topic-content" aria-label={topic.title}>
-            {topic.sections.map((section) => <section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
+            {"opening" in topic && (
+              <div className="article-opening">
+                {topic.opening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            )}
+            {topic.sections.map((section) => (
+              <section key={section.title}>
+                <h2>{section.title}</h2>
+                {"paragraphs" in section
+                  ? section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+                  : <p>{section.text}</p>}
+              </section>
+            ))}
             {"source" in topic && <p className="topic-source">Fonte: <a href={topic.source.href}>{topic.source.label}</a></p>}
+            {"references" in topic && (
+              <section className="article-references" aria-labelledby="referencias">
+                <h2 id="referencias">Referências</h2>
+                <ul>
+                  {topic.references.map(({ author, title: referenceTitle, details, href }) => (
+                    <li key={href}>
+                      {author} <cite><a href={href}>{referenceTitle}</a></cite> {details} Acesso em: 8 dez. 2026.
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </article>
         ) : (
           <a className="topic-contact" href="https://www.instagram.com/profauricelio/">Fale com @profauricelio <ArrowUpRight size={20} aria-hidden="true" /></a>

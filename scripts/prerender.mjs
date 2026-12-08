@@ -9,6 +9,7 @@ const routes = [
   { pathname: "/", output: resolve("dist/index.html") },
   { pathname: "/meuscandidatos", output: resolve("dist/meuscandidatos/index.html") },
   { pathname: "/links", output: resolve("dist/links/index.html") },
+  { pathname: "/artigos/maria-e-a-arte-de-educar", output: resolve("dist/artigos/maria-e-a-arte-de-educar/index.html") },
   ...["artigos", "historia-de-itaitinga", "educacao-em-debate", "politica-sem-complicacao", "contato"].map((slug) => ({ pathname: `/${slug}`, output: resolve(`dist/${slug}/index.html`) })),
 ];
 

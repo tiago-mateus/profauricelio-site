@@ -1,5 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '../components/SiteShell';
+import { ArticleFeature } from '../components/ArticleFeature';
+import { mariaArticle } from '../articles';
 
 const kickerClass =
   'mb-1 flex items-center gap-1 text-xs font-extrabold tracking-[.16em] text-blue uppercase max-lg:mb-[18px] max-lg:text-[10px] max-lg:tracking-[.1em]';
@@ -85,6 +87,14 @@ export function HomePage() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="page-shell home-articles" aria-labelledby="artigos-title" id="artigos">
+          <div className="home-articles-heading">
+            <h2 id="artigos-title">Artigos</h2>
+            <a href="/artigos">Todos os artigos <ArrowUpRight size={18} aria-hidden="true" /></a>
+          </div>
+          <ArticleFeature article={mariaArticle} heading="h3" />
         </section>
 
         <section

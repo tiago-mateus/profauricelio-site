@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/artigos/maria-e-a-arte-de-educar",
+      "destination": "/artigos/maria-e-a-arte-de-educar/index.html"
+    },
+    {
       "source": "/:page(artigos|historia-de-itaitinga|educacao-em-debate|politica-sem-complicacao|contato)",
       "destination": "/:page/index.html"
     },

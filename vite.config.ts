@@ -8,7 +8,7 @@ function cleanPageRoutes(): Plugin {
     name: "clean-page-routes",
     configureServer(server: ViteDevServer) {
       server.middlewares.use((request, _response, next) => {
-        if (request.url?.match(/^\/(meuscandidatos|links|artigos|historia-de-itaitinga|educacao-em-debate|politica-sem-complicacao|contato)(\?|$)/)) {
+        if (request.url?.match(/^\/(meuscandidatos|links|artigos(?:\/maria-e-a-arte-de-educar)?|historia-de-itaitinga|educacao-em-debate|politica-sem-complicacao|contato)(\?|$)/)) {
           request.url = request.url.replace(/^(\/[^?]+)(\?|$)/, "$1/$2");
         }
         next();
@@ -16,7 +16,7 @@ function cleanPageRoutes(): Plugin {
     },
     configurePreviewServer(server: PreviewServer) {
       server.middlewares.use((request, _response, next) => {
-        if (request.url?.match(/^\/(meuscandidatos|links|artigos|historia-de-itaitinga|educacao-em-debate|politica-sem-complicacao|contato)(\?|$)/)) {
+        if (request.url?.match(/^\/(meuscandidatos|links|artigos(?:\/maria-e-a-arte-de-educar)?|historia-de-itaitinga|educacao-em-debate|politica-sem-complicacao|contato)(\?|$)/)) {
           request.url = request.url.replace(/^(\/[^?]+)(\?|$)/, "$1/$2");
         }
         next();
@@ -43,6 +43,7 @@ export default defineConfig({
         candidates: resolve(import.meta.dirname, "meuscandidatos/index.html"),
         links: resolve(import.meta.dirname, "links/index.html"),
         articles: resolve(import.meta.dirname, "artigos/index.html"),
+        maria: resolve(import.meta.dirname, "artigos/maria-e-a-arte-de-educar/index.html"),
         history: resolve(import.meta.dirname, "historia-de-itaitinga/index.html"),
         education: resolve(import.meta.dirname, "educacao-em-debate/index.html"),
         politics: resolve(import.meta.dirname, "politica-sem-complicacao/index.html"),
